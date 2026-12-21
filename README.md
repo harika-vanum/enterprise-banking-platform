@@ -69,9 +69,9 @@ This project is being built following enterprise software engineering practices.
 - [x] Customer Service
 - [x] Account Service
 - [x] Transaction Service
-- [ ] Payment Service
+- [x] Payment Service
 - [ ] Notification Service
-- [ ] Docker
+- [x] Docker
 - [ ] Kubernetes
 - [ ] CI/CD
 - [ ] Monitoring
