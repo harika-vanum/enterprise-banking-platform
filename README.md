@@ -77,4 +77,29 @@ This project is being built following enterprise software engineering practices.
 - [ ] Monitoring
 - [ ] Cloud Deployment
 
+## 🛠️ Technology Stack - Present
+
+| Category | Technologies |
+|---|---|
+| **Programming Language** | Java 21 |
+| **Backend Framework** | Spring Boot 3.5.6, Spring MVC |
+| **ORM & Persistence** | Spring Data JPA, Hibernate |
+| **Database** | PostgreSQL |
+| **Security** | Spring Security, JWT Authentication, BCrypt |
+| **Build Tool** | Apache Maven |
+| **Containerization** | Docker |
+| **API Testing** | Postman |
+| **Version Control** | Git, GitHub |
+
+### Core Backend Concepts
+- RESTful API Development
+- Layered Architecture (Controller, Service, Repository)
+- DTO Pattern and Entity Mapping
+- Dependency Injection
+- Global Exception Handling
+- Bean Validation
+- Stateless Authentication and Authorization
+- Transaction Management using `@Transactional`
+- Relational Database Design
+
 
