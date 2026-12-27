@@ -13,7 +13,7 @@ import com.enterprisebank.backend.entity.TransactionType;
 import com.enterprisebank.backend.repository.AccountRepository;
 import com.enterprisebank.backend.repository.TransactionRepository;
 import com.enterprisebank.backend.service.TransactionService;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -121,8 +121,26 @@ public class TransactionServiceImpl implements TransactionService {
                 );
             }
 
-            fromAccount = getAccount(request.getFromAccountId());
-            toAccount = getAccount(request.getToAccountId());
+            Long firstAccountId = Math.min(
+                    request.getFromAccountId(),
+                    request.getToAccountId()
+            );
+
+            Long secondAccountId = Math.max(
+                    request.getFromAccountId(),
+                    request.getToAccountId()
+            );
+
+            Account firstAccount = getAccount(firstAccountId);
+            Account secondAccount = getAccount(secondAccountId);
+
+            if (request.getFromAccountId().equals(firstAccountId)) {
+                fromAccount = firstAccount;
+                toAccount = secondAccount;
+            } else {
+                fromAccount = secondAccount;
+                toAccount = firstAccount;
+            }
 
             validateSufficientBalance(
                     fromAccount,
@@ -249,7 +267,7 @@ public class TransactionServiceImpl implements TransactionService {
 
     private Account getAccount(Long accountId) {
 
-        return accountRepository.findById(accountId)
+        return accountRepository.findByIdForUpdate(accountId)
                 .orElseThrow(() ->
                         new AccountNotFoundException(
                                 "Account not found with id: " + accountId
