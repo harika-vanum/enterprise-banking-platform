@@ -215,8 +215,8 @@ public class TransactionServiceImpl implements TransactionService {
                 transactionRepository.findById(id)
                         .orElseThrow(() ->
                                 new TransactionNotFoundException(
-                "Transaction not found with id: " + id
-        ));
+                                        "Transaction not found with id: " + id
+                                ));
 
         return transactionMapper.toResponse(transaction);
     }
