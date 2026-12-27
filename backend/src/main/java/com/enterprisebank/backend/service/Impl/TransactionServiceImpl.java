@@ -13,11 +13,7 @@ import com.enterprisebank.backend.entity.TransactionType;
 import com.enterprisebank.backend.repository.AccountRepository;
 import com.enterprisebank.backend.repository.TransactionRepository;
 import com.enterprisebank.backend.service.TransactionService;
-<<<<<<< Updated upstream
-import jakarta.transaction.Transactional;
-=======
 import org.springframework.transaction.annotation.Transactional;
->>>>>>> Stashed changes
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -125,10 +121,6 @@ public class TransactionServiceImpl implements TransactionService {
                 );
             }
 
-<<<<<<< Updated upstream
-            fromAccount = getAccount(request.getFromAccountId());
-            toAccount = getAccount(request.getToAccountId());
-=======
             Long firstAccountId = Math.min(
                     request.getFromAccountId(),
                     request.getToAccountId()
@@ -149,7 +141,6 @@ public class TransactionServiceImpl implements TransactionService {
                 fromAccount = secondAccount;
                 toAccount = firstAccount;
             }
->>>>>>> Stashed changes
 
             validateSufficientBalance(
                     fromAccount,
@@ -167,11 +158,7 @@ public class TransactionServiceImpl implements TransactionService {
             accountRepository.save(fromAccount);
             accountRepository.save(toAccount);
         }
-<<<<<<< Updated upstream
 
-=======
-        
->>>>>>> Stashed changes
         /*
          * Create transaction record
          */
@@ -228,8 +215,8 @@ public class TransactionServiceImpl implements TransactionService {
                 transactionRepository.findById(id)
                         .orElseThrow(() ->
                                 new TransactionNotFoundException(
-                "Transaction not found with id: " + id
-        ));
+                                        "Transaction not found with id: " + id
+                                ));
 
         return transactionMapper.toResponse(transaction);
     }
@@ -280,11 +267,7 @@ public class TransactionServiceImpl implements TransactionService {
 
     private Account getAccount(Long accountId) {
 
-<<<<<<< Updated upstream
-        return accountRepository.findById(accountId)
-=======
         return accountRepository.findByIdForUpdate(accountId)
->>>>>>> Stashed changes
                 .orElseThrow(() ->
                         new AccountNotFoundException(
                                 "Account not found with id: " + accountId
